@@ -15,14 +15,14 @@
 **Issue:** [#6](https://github.com/Elenimulu789/The-Archives/issues/6)  
 **Progress:** The implementation uses title and media type together to identify duplicates. A Movie and a Show can share a title, while same-type duplicates are rejected after normalizing capitalization and surrounding whitespace. The entries can be removed independently.  
 **Key learning:** Media type is part of a watchlist item’s identity.  
-**Additional information:** The related draft PR is [#9](https://github.com/Elenimulu789/The-Archives/pull/9). Its reported lint, build, and simulated-DOM checks passed. A real browser run with screenshot or recording evidence is still pending.
+**Additional information:** The related draft PR is [#9](https://github.com/Elenimulu789/The-Archives/pull/9). Its description reports lint, build, and simulated-DOM checks as passing. A real browser run with screenshot or recording evidence is still pending.
 
 ### Issue #7 — Make watchlist storage failures recoverable
 
 **Issue:** [#7](https://github.com/Elenimulu789/The-Archives/issues/7)  
 **Progress:** The implementation distinguishes invalid saved data from unavailable browser storage. It avoids overwriting unreadable data without confirmation, limits reset behavior to the watchlist storage key, and documents recovery in the README.  
 **Key learning:** An empty watchlist and unreadable saved data need different recovery paths; failing safely should preserve the user’s data until they choose to clear it.  
-**Additional information:** The related draft PR is [#8](https://github.com/Elenimulu789/The-Archives/pull/8). Its reported lint, build, and simulated-DOM checks passed. A real browser run with screenshot or recording evidence is still pending.
+**Additional information:** The related draft PR is [#8](https://github.com/Elenimulu789/The-Archives/pull/8). Its description reports lint, build, and simulated-DOM checks as passing. A real browser run with screenshot or recording evidence is still pending.
 
 ## Branch links
 
@@ -52,12 +52,12 @@ No separate GitHub Wiki update is recorded. PR #8 adds recovery guidance to the 
 
 ## Pull request review
 
-This is a solo project, so I self-reviewed the two project PRs rather than reviewing teammate PRs:
+This is a solo project, so I reviewed the two feature PR diffs as a source-level self-review rather than reviewing teammate PRs:
 
-- **PR #8:** Checked the documented recovery behavior and the reported tests for malformed data, invalid records, blocked storage, confirmation behavior, and preservation of other storage keys.
-- **PR #9:** Checked the duplicate rules for same-title Movies and Shows and the reported tests for case/space normalization, persistence, and independent removal.
+- **PR #8:** The patch separates invalid saved data from unavailable storage, pauses editing on either error, asks for confirmation before clearing invalid data, and removes only the watchlist key. I found the patch consistent with Issue #7’s acceptance criteria.
+- **PR #9:** The patch compares both media type and a trimmed, lowercase title, which permits a Movie and Show with the same title while rejecting same-type duplicates. The added QA checklist covers persistence and independent removal. I found the patch consistent with Issue #6’s acceptance criteria.
 
-The PR descriptions report those simulated-DOM checks as passing. Browser screenshots or recording evidence have not been added, so the live-browser review remains pending.
+The PR descriptions report simulated-DOM checks as passing. I did not rerun those checks for this update, and browser screenshots or recording evidence have not been added, so live-browser verification remains pending.
 
 ## Next steps
 
